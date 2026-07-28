@@ -1,0 +1,202 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-07-28T15:40:00.000Z",
+  "__export_source": "insomnia.manual-export:v4",
+  "resources": [
+    {
+      "_id": "wrk_exoapi",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "Exo.WebApi - Projetos, Usuarios e Login",
+      "description": "Colecao para testar o CRUD de Projetos e Usuarios, alem do login com token JWT"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_exoapi",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:5038",
+        "token": ""
+      },
+      "isPrivate": false,
+      "metaSortKey": 0
+    },
+    {
+      "_id": "fld_projetos",
+      "_type": "request_group",
+      "parentId": "wrk_exoapi",
+      "name": "Projetos",
+      "metaSortKey": -10
+    },
+    {
+      "_id": "req_listar",
+      "_type": "request",
+      "parentId": "fld_projetos",
+      "name": "1 - Listar Projetos (GET)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/projetos",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "metaSortKey": -4
+    },
+    {
+      "_id": "req_buscar_id",
+      "_type": "request",
+      "parentId": "fld_projetos",
+      "name": "2 - Buscar Projeto por Id (GET)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/projetos/1",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "metaSortKey": -3
+    },
+    {
+      "_id": "req_cadastrar",
+      "_type": "request",
+      "parentId": "fld_projetos",
+      "name": "3 - Cadastrar Projeto (POST)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/projetos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nomeDoProjeto\": \"Projeto D - Senai FIT\",\n  \"area\": \"Saude\",\n  \"status\": true\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "metaSortKey": -2
+    },
+    {
+      "_id": "req_atualizar",
+      "_type": "request",
+      "parentId": "fld_projetos",
+      "name": "4 - Atualizar Projeto (PUT)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/projetos/4",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nomeDoProjeto\": \"Projeto D - Senai Games\",\n  \"area\": \"Entretenimento\",\n  \"status\": false\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "metaSortKey": -1
+    },
+    {
+      "_id": "req_deletar",
+      "_type": "request",
+      "parentId": "fld_projetos",
+      "name": "5 - Deletar Projeto (DELETE)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/projetos/4",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "metaSortKey": 0
+    },
+    {
+      "_id": "fld_usuarios",
+      "_type": "request_group",
+      "parentId": "wrk_exoapi",
+      "name": "Usuarios",
+      "metaSortKey": -9
+    },
+    {
+      "_id": "req_usuarios_login",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "0 - Login / Gerar token (POST)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/usuarios",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"email@sp.br\",\n  \"senha\": \"1234\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "metaSortKey": -5,
+      "description": "Retorna { \"token\": \"...\" }. Copie o valor do token e cole na variavel de ambiente 'token' para usar nas requisicoes protegidas (Atualizar/Deletar Usuario)."
+    },
+    {
+      "_id": "req_usuarios_listar",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "1 - Listar Usuarios (GET)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/usuarios",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "metaSortKey": -4
+    },
+    {
+      "_id": "req_usuarios_buscar_id",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "2 - Buscar Usuario por Id (GET)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/usuarios/2",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "metaSortKey": -3
+    },
+    {
+      "_id": "req_usuarios_atualizar",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "3 - Atualizar Usuario (PUT) [requer token]",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/usuarios/2",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"email@sp.br\",\n  \"senha\": \"aaaaa1234\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "parameters": [],
+      "metaSortKey": -1
+    },
+    {
+      "_id": "req_usuarios_deletar",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "4 - Deletar Usuario (DELETE) [requer token]",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/usuarios/2",
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "parameters": [],
+      "headers": [],
+      "metaSortKey": 0
+    }
+  ]
+}
